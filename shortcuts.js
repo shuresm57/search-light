@@ -142,7 +142,7 @@ export let ShortcutSettingWidget = class extends Gtk.Button {
 
   isValidBinding(mask, keycode, keyval) {
     return !(
-      mask === 0 ||
+      (mask === 0 && keyval !== Gdk.KEY_space) ||
       (mask === Gdk.SHIFT_MASK &&
         keycode !== 0 &&
         ((keyval >= Gdk.KEY_a && keyval <= Gdk.KEY_z) ||
